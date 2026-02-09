@@ -23,8 +23,8 @@ Copy the example env file and adjust if needed:
 cp .env.example .env
 ```
 
-| Variable | Description | Default |
-|----------|-------------|---------|
+| Variable            | Description      | Default                     |
+| ------------------- | ---------------- | --------------------------- |
 | `VITE_API_BASE_URL` | PokeAPI base URL | `https://pokeapi.co/api/v2` |
 
 ### Running
@@ -42,16 +42,16 @@ npm run preview   # Preview production build
 
 ### Tech Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Framework | React 18 + TypeScript |
-| Build | Vite |
-| Styling | Tailwind CSS v4 + shadcn/ui |
-| Server State | TanStack Query |
-| Client State | Zustand |
-| HTTP | Axios |
-| Routing | React Router v7 |
-| Testing | Vitest + Testing Library |
+| Layer        | Technology                  |
+| ------------ | --------------------------- |
+| Framework    | React 18 + TypeScript       |
+| Build        | Vite                        |
+| Styling      | Tailwind CSS v4 + shadcn/ui |
+| Server State | TanStack Query              |
+| Client State | Zustand                     |
+| HTTP         | Axios                       |
+| Routing      | React Router v7             |
+| Testing      | Vitest + Testing Library    |
 
 ### Layered Architecture
 
@@ -123,9 +123,8 @@ Tests focus on files with real logic, not thin framework wrappers:
 npm run test
 ```
 
-| Test File | What's Covered |
-|-----------|---------------|
-| `stores/team-store.test.ts` | Max 3 enforcement, duplicate rejection, add/remove/clear/set operations |
-| `services/pokemon-service.test.ts` | Correct URL construction, parameter passing, return values |
-| `lib/pokemon-utils.test.ts` | ID extraction from PokeAPI URLs, sprite URL construction |
-
+| Test File                          | What's Covered                                                          |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `stores/team-store.test.ts`        | Max 3 enforcement, duplicate rejection, add/remove/clear/set operations |
+| `services/pokemon-service.test.ts` | Correct URL construction, parameter passing, return values              |
+| `lib/pokemon-utils.test.ts`        | ID extraction from PokeAPI URLs, sprite URL construction                |

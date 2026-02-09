@@ -21,7 +21,9 @@ export const useTeamStore = create<TeamState>((set, get) => ({
   },
 
   removeFromTeam: (id) => {
-    set((state) => ({ team: state.team.filter((memberId) => memberId !== id) }));
+    set((state) => ({
+      team: state.team.filter((memberId) => memberId !== id),
+    }));
   },
 
   isInTeam: (id) => get().team.includes(id),

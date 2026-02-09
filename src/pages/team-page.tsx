@@ -79,7 +79,8 @@ export function TeamPage() {
         (p) => p.stats.find((s) => s.stat.name === name)?.base_stat ?? 0,
       );
       const winnerIdx = findWinner(values);
-      if (winnerIdx !== undefined) highlights.set(name, loadedPokemon[winnerIdx].id);
+      if (winnerIdx !== undefined)
+        highlights.set(name, loadedPokemon[winnerIdx].id);
     }
 
     // Total stats
@@ -87,7 +88,8 @@ export function TeamPage() {
       p.stats.reduce((sum, s) => sum + s.base_stat, 0),
     );
     const winnerIdx = findWinner(totals);
-    if (winnerIdx !== undefined) highlights.set("total", loadedPokemon[winnerIdx].id);
+    if (winnerIdx !== undefined)
+      highlights.set("total", loadedPokemon[winnerIdx].id);
 
     return highlights;
   }, [loadedPokemon]);

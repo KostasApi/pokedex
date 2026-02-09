@@ -11,7 +11,9 @@ describe("getIdFromUrl", () => {
   });
 
   it("works with large IDs", () => {
-    expect(getIdFromUrl("https://pokeapi.co/api/v2/pokemon/10001/")).toBe(10001);
+    expect(getIdFromUrl("https://pokeapi.co/api/v2/pokemon/10001/")).toBe(
+      10001,
+    );
   });
 
   it("extracts ID from a type pokemon URL", () => {

@@ -1,29 +1,33 @@
-import * as React from "react"
-import { AlertDialog as AlertDialogPrimitive } from "radix-ui"
+import * as React from "react";
+import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 function AlertDialog({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Root>) {
-  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />
+  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
 }
 
 const AlertDialogTrigger = React.forwardRef<
   HTMLButtonElement,
   React.ComponentProps<typeof AlertDialogPrimitive.Trigger>
 >(({ ...props }, ref) => (
-  <AlertDialogPrimitive.Trigger data-slot="alert-dialog-trigger" ref={ref} {...props} />
-))
-AlertDialogTrigger.displayName = "AlertDialogTrigger"
+  <AlertDialogPrimitive.Trigger
+    data-slot="alert-dialog-trigger"
+    ref={ref}
+    {...props}
+  />
+));
+AlertDialogTrigger.displayName = "AlertDialogTrigger";
 
 function AlertDialogPortal({
   ...props
 }: React.ComponentProps<typeof AlertDialogPrimitive.Portal>) {
   return (
     <AlertDialogPrimitive.Portal data-slot="alert-dialog-portal" {...props} />
-  )
+  );
 }
 
 const AlertDialogOverlay = React.forwardRef<
@@ -34,18 +38,18 @@ const AlertDialogOverlay = React.forwardRef<
     data-slot="alert-dialog-overlay"
     className={cn(
       "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 fixed inset-0 z-50 bg-black/50",
-      className
+      className,
     )}
     ref={ref}
     {...props}
   />
-))
-AlertDialogOverlay.displayName = "AlertDialogOverlay"
+));
+AlertDialogOverlay.displayName = "AlertDialogOverlay";
 
 const AlertDialogContent = React.forwardRef<
   HTMLDivElement,
   React.ComponentProps<typeof AlertDialogPrimitive.Content> & {
-    size?: "default" | "sm"
+    size?: "default" | "sm";
   }
 >(({ className, size = "default", ...props }, ref) => (
   <AlertDialogPortal>
@@ -55,14 +59,14 @@ const AlertDialogContent = React.forwardRef<
       data-size={size}
       className={cn(
         "bg-background data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 group/alert-dialog-content fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-6 shadow-lg duration-200 data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-lg",
-        className
+        className,
       )}
       ref={ref}
       {...props}
     />
   </AlertDialogPortal>
-))
-AlertDialogContent.displayName = "AlertDialogContent"
+));
+AlertDialogContent.displayName = "AlertDialogContent";
 
 function AlertDialogHeader({
   className,
@@ -73,11 +77,11 @@ function AlertDialogHeader({
       data-slot="alert-dialog-header"
       className={cn(
         "grid grid-rows-[auto_1fr] place-items-center gap-1.5 text-center has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-6 sm:group-data-[size=default]/alert-dialog-content:place-items-start sm:group-data-[size=default]/alert-dialog-content:text-left sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 function AlertDialogFooter({
@@ -89,11 +93,11 @@ function AlertDialogFooter({
       data-slot="alert-dialog-footer"
       className={cn(
         "flex flex-col-reverse gap-2 group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 const AlertDialogTitle = React.forwardRef<
@@ -104,13 +108,13 @@ const AlertDialogTitle = React.forwardRef<
     data-slot="alert-dialog-title"
     className={cn(
       "text-lg font-semibold sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
-      className
+      className,
     )}
     ref={ref}
     {...props}
   />
-))
-AlertDialogTitle.displayName = "AlertDialogTitle"
+));
+AlertDialogTitle.displayName = "AlertDialogTitle";
 
 const AlertDialogDescription = React.forwardRef<
   HTMLParagraphElement,
@@ -122,8 +126,8 @@ const AlertDialogDescription = React.forwardRef<
     ref={ref}
     {...props}
   />
-))
-AlertDialogDescription.displayName = "AlertDialogDescription"
+));
+AlertDialogDescription.displayName = "AlertDialogDescription";
 
 function AlertDialogMedia({
   className,
@@ -134,11 +138,11 @@ function AlertDialogMedia({
       data-slot="alert-dialog-media"
       className={cn(
         "bg-muted mb-2 inline-flex size-16 items-center justify-center rounded-md sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-8",
-        className
+        className,
       )}
       {...props}
     />
-  )
+  );
 }
 
 const AlertDialogAction = React.forwardRef<
@@ -154,8 +158,8 @@ const AlertDialogAction = React.forwardRef<
       {...props}
     />
   </Button>
-))
-AlertDialogAction.displayName = "AlertDialogAction"
+));
+AlertDialogAction.displayName = "AlertDialogAction";
 
 const AlertDialogCancel = React.forwardRef<
   HTMLButtonElement,
@@ -170,8 +174,8 @@ const AlertDialogCancel = React.forwardRef<
       {...props}
     />
   </Button>
-))
-AlertDialogCancel.displayName = "AlertDialogCancel"
+));
+AlertDialogCancel.displayName = "AlertDialogCancel";
 
 export {
   AlertDialog,
@@ -186,4 +190,4 @@ export {
   AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
-}
+};
