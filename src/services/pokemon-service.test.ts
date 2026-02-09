@@ -46,7 +46,9 @@ describe("pokemon-service", () => {
         count: 1302,
         next: null,
         previous: null,
-        results: [{ name: "bulbasaur", url: "https://pokeapi.co/api/v2/pokemon/1/" }],
+        results: [
+          { name: "bulbasaur", url: "https://pokeapi.co/api/v2/pokemon/1/" },
+        ],
       };
       mockGet.mockResolvedValueOnce({ data: mockData });
 
@@ -80,7 +82,9 @@ describe("pokemon-service", () => {
 
       await fetchTypeList();
 
-      expect(mockGet).toHaveBeenCalledWith("/type");
+      expect(mockGet).toHaveBeenCalledWith("/type", {
+        params: { limit: 40 },
+      });
     });
   });
 
