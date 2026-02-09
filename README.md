@@ -30,13 +30,22 @@ cp .env.example .env
 ### Running
 
 ```bash
-npm run dev       # Start dev server (http://localhost:5173)
-npm run build     # TypeScript check + production build
-npm run lint      # Run ESLint
-npm run test      # Run unit tests
-npm run test:watch # Run tests in watch mode
-npm run preview   # Preview production build
+npm run dev          # Start dev server (http://localhost:5173)
+npm run build        # TypeScript check + production build
+npm run lint         # Run ESLint
+npm run format       # Format all files with Prettier
+npm run format:check # Check formatting without writing
+npm run test         # Run unit tests
+npm run test:watch   # Run tests in watch mode
+npm run preview      # Preview production build
 ```
+
+### Git Hooks
+
+[Husky](https://typicode.github.io/husky/) runs automated checks on git actions:
+
+- **Pre-commit** — runs [lint-staged](https://github.com/lint-staged/lint-staged) (ESLint + Prettier on staged files)
+- **Pre-push** — runs the full test suite
 
 ## Architecture
 
@@ -52,6 +61,8 @@ npm run preview   # Preview production build
 | HTTP         | Axios                       |
 | Routing      | React Router v7             |
 | Testing      | Vitest + Testing Library    |
+| Formatting   | Prettier                    |
+| Git Hooks    | Husky + lint-staged         |
 
 ### Layered Architecture
 
